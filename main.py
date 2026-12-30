@@ -1,6 +1,6 @@
 """Entry point.
 
-python main.py         -> point editor
+python main.py         -> application window
 python main.py check   -> check configuration and reference files
 python main.py inspect "<profile name>" photo.jpg
 """
@@ -28,13 +28,13 @@ def check(config: dict) -> int:
     return 1 if missing else 0
 
 
-def edit_points(config: dict) -> int:
+def run_gui(config: dict) -> int:
     from PySide6.QtWidgets import QApplication
 
-    from gui.point_editor import PointEditor
+    from gui.main_window import MainWindow
 
     app = QApplication(sys.argv[:1])
-    window = PointEditor(config, ROOT / "profiles")
+    window = MainWindow(config, ROOT / "profiles", ROOT / config["paths"]["output_dir"])
     window.show()
     return app.exec()
 
@@ -63,7 +63,7 @@ def main() -> int:
         return 2
     if len(sys.argv) == 4 and sys.argv[1] == "inspect":
         return inspect_cli(config, sys.argv[2], sys.argv[3])
-    return check(config) if sys.argv[1:] == ["check"] else edit_points(config)
+    return check(config) if sys.argv[1:] == ["check"] else run_gui(config)
 
 
 if __name__ == "__main__":

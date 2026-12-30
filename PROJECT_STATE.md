@@ -14,12 +14,19 @@ config.json defaults and validation: utils/config_manager.py
 - User ran the editor and created the first profile (2026-12-31). Expected use: one profile ~100 times a day,
   so the inspection screen must be: last profile open, pick photo, result.
 
+- Inspection: core/registration.py, weld_detector.py, result_engine.py, inspection_pipeline.py,
+  utils/report_generator.py, CLI, gui/inspection_panel.py, gui/main_window.py (tabs)
+
+## Detector
+Per point: compare with the same patch of the healthy reference (0.7 similarity + 0.3 dark-area ratio).
+WeldSample.jpg is not used. present >= 0.75, missing <= 0.35, else REVIEW. All thresholds are experimental.
+
 ## Remaining
-preprocessing · inspection registration · ROI · detector · result engine · reports · rest of GUI · docs
+Tune and validate on real photos (healthy and defective) · dashboard counts · settings screen
 
 ## Known issues
-- Auto mode is tested on synthetic images only; needs the real marked + clean photos.
-- No detection accuracy has been validated.
+- Tested on synthetic images only. No accuracy claim can be made.
+- A healthy weld that looks different from the reference weld may score low.
 
 ## Next step
-Registration of an inspected image against a profile reference (core/registration.py).
+User runs the real healthy and defective photos and sends the results for tuning.
