@@ -67,6 +67,12 @@ def test_unrelated_photo_is_review_and_never_pass(run):
     assert not (folder / "aligned_input.jpg").exists()
 
 
+def test_blurry_photo_is_review(run):
+    report, _ = run(cv.GaussianBlur(make_part(), (31, 31), 0))
+    assert report["overall"] == "REVIEW"
+    assert {p["status"] for p in report["points"]} == {"REVIEW"}
+
+
 def test_results_are_not_overwritten(run):
     assert run(make_part())[1] != run(make_part())[1]
 

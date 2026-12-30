@@ -20,7 +20,8 @@
     "min_inliers": 20,
     "max_reprojection_error": 3.0,
     "max_scale_change": 2.0,
-    "min_quality": 0.5
+    "min_quality": 0.5,
+    "min_sharpness_ratio": 0.15
   },
   "roi": {
     "shape": "square",

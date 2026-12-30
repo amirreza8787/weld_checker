@@ -67,6 +67,13 @@ def inspect_point(reference: np.ndarray, aligned: np.ndarray, valid: np.ndarray,
 
     a, b = patch[mask].astype(float), template[mask].astype(float)
     similarity = 0.0 if a.std() < 1 else max(0.0, float(np.corrcoef(a, b)[0, 1]))
+    # The weld sits at the centre; unchanged surroundings must not hide its absence.
+    yy, xx = np.mgrid[-r:r + 1, -r:r + 1]
+    core = xx ** 2 + yy ** 2 <= max(3, round(0.75 * r)) ** 2
+    a, b = patch[core].astype(float), template[core].astype(float)
+    if b.std() >= 8:
+        inner = 0.0 if a.std() < 1 else max(0.0, float(np.corrcoef(a, b)[0, 1]))
+        similarity = min(similarity, inner)
     dark_ref, dark_new = _dark_fraction(template, mask), _dark_fraction(patch, mask)
     biggest = max(dark_ref, dark_new)
     area = 1.0 if biggest == 0 else min(dark_ref, dark_new) / biggest

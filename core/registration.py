@@ -81,5 +81,11 @@ def register(reference: np.ndarray, photo: np.ndarray, cfg: dict) -> Registratio
     if result.quality < cfg["min_quality"]:
         result.reason = f"poor alignment quality ({result.quality})"
         return result
+    # A blurred photo cannot show whether a weld exists. Compare detail with the reference.
+    detail = cv.Laplacian(cv.cvtColor(aligned, cv.COLOR_BGR2GRAY), cv.CV_64F)[inside].var()
+    expected_detail = cv.Laplacian(gray_ref, cv.CV_64F)[inside].var()
+    if expected_detail > 0 and detail / expected_detail < cfg["min_sharpness_ratio"]:
+        result.reason = "photo is too blurry"
+        return result
     result.ok, result.aligned, result.valid = True, aligned, valid
     return result

@@ -21,6 +21,10 @@ config.json defaults and validation: utils/config_manager.py
 Per point: compare with the same patch of the healthy reference (0.7 similarity + 0.3 dark-area ratio).
 WeldSample.jpg is not used. present >= 0.75, missing <= 0.35, else REVIEW. All thresholds are experimental.
 
+- Detector also scores the point centre (min of full and centre similarity); blurry photos are REVIEW
+- First run on the real floor-panel photo with digitally erased welds (2026-12-31): no false PASS;
+  several erased welds scored 0.57-0.62 and were REVIEW, not MISSING. Real defective photos still needed.
+
 ## Remaining
 Tune and validate on real photos (healthy and defective) · dashboard counts · settings screen
 

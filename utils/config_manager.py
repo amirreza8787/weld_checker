@@ -24,6 +24,7 @@ DEFAULTS: dict = {
         "max_reprojection_error": 3.0,  # pixels
         "max_scale_change": 2.0,
         "min_quality": 0.5,             # similarity of aligned photo and reference
+        "min_sharpness_ratio": 0.15,    # photo detail / reference detail
     },
     "roi": {"shape": "square", "search_radius": {"RCS": 10, "WELD": 10}},
     "detection": {
@@ -50,6 +51,7 @@ RANGES = {
     ("registration", "max_reprojection_error"): (0.1, 50.0),
     ("registration", "max_scale_change"): (1.0, 10.0),
     ("registration", "min_quality"): (0.0, 1.0),
+    ("registration", "min_sharpness_ratio"): (0.0, 1.0),
     ("detection", "present_threshold"): (0.0, 1.0),
     ("detection", "missing_threshold"): (0.0, 1.0),
 }
