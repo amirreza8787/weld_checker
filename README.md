@@ -18,3 +18,8 @@ Status: Stage 1 of 10. It does NOT inspect images yet.
 2. Auto from marked image (optional): reads red = RCS and blue = WELD marks.
    Or click to add points by hand; right-click deletes.
 3. Save profile: stored under profiles/<part name>/ (not committed to Git).
+
+## Profiles and shortcuts
+The last used profile opens automatically. The left panel searches, renames, duplicates and deletes
+(deleted profiles move to profiles/_trash). Drag a point to move it. Ctrl+Z/Y undo/redo, Ctrl+S save,
+Ctrl+F search, Delete removes the selected point, F fits the image, 1 = RCS, 2 = WELD.

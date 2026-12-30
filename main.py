@@ -4,6 +4,10 @@ python main.py         -> point editor
 python main.py check   -> check configuration and reference files
 """
 import sys
+
+if sys.version_info < (3, 10):
+    sys.exit(f"Python 3.10 or newer is required (this is {sys.version.split()[0]}).")
+
 from pathlib import Path
 
 from utils.config_manager import ConfigError, load_config
