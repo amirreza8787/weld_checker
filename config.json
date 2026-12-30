@@ -17,7 +17,10 @@
     "ratio_threshold": 0.75,
     "ransac_threshold": 5.0,
     "min_matches": 20,
-    "min_inliers": 20
+    "min_inliers": 20,
+    "max_reprojection_error": 3.0,
+    "max_scale_change": 2.0,
+    "min_quality": 0.5
   },
   "roi": {
     "shape": "square",

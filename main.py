@@ -2,6 +2,7 @@
 
 python main.py         -> point editor
 python main.py check   -> check configuration and reference files
+python main.py inspect "<profile name>" photo.jpg
 """
 import sys
 
@@ -38,12 +39,30 @@ def edit_points(config: dict) -> int:
     return app.exec()
 
 
+def inspect_cli(config: dict, name: str, photo: str) -> int:
+    from core.inspection_pipeline import inspect
+
+    try:
+        report, folder = inspect(ROOT / "profiles" / name, photo, config,
+                                 ROOT / config["paths"]["output_dir"])
+    except (ValueError, OSError) as exc:
+        print(f"Inspection failed: {exc}", file=sys.stderr)
+        return 2
+    print(report["overall"], report["registration"]["reason"])
+    for point in report["points"]:
+        print(f'  {point["id"]:10} {point["status"]:8} {point["score"]}')
+    print(f"Results: {folder}")
+    return 0 if report["overall"] == "PASS" else 1
+
+
 def main() -> int:
     try:
         config = load_config(ROOT / "config.json")
     except ConfigError as exc:
         print(f"Configuration error: {exc}", file=sys.stderr)
         return 2
+    if len(sys.argv) == 4 and sys.argv[1] == "inspect":
+        return inspect_cli(config, sys.argv[2], sys.argv[3])
     return check(config) if sys.argv[1:] == ["check"] else edit_points(config)
 
 

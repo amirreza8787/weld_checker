@@ -21,6 +21,9 @@ DEFAULTS: dict = {
         "ransac_threshold": 5.0,
         "min_matches": 20,
         "min_inliers": 20,
+        "max_reprojection_error": 3.0,  # pixels
+        "max_scale_change": 2.0,
+        "min_quality": 0.5,             # similarity of aligned photo and reference
     },
     "roi": {"shape": "square", "search_radius": {"RCS": 10, "WELD": 10}},
     "detection": {
@@ -44,13 +47,16 @@ RANGES = {
     ("registration", "ransac_threshold"): (0.1, 50.0),
     ("registration", "min_matches"): (4, 10000),
     ("registration", "min_inliers"): (4, 10000),
+    ("registration", "max_reprojection_error"): (0.1, 50.0),
+    ("registration", "max_scale_change"): (1.0, 10.0),
+    ("registration", "min_quality"): (0.0, 1.0),
     ("detection", "present_threshold"): (0.0, 1.0),
     ("detection", "missing_threshold"): (0.0, 1.0),
 }
 CHOICES = {
     ("registration", "method"): {"ORB"},
     ("roi", "shape"): {"square", "circle"},
-    ("detection", "method"): {"classical_cv", "template_matching"},
+    ("detection", "method"): {"classical_cv"},
 }
 MAX_RADIUS = 200
 
