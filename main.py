@@ -1,4 +1,8 @@
-"""Entry point. Stage 1: loads configuration and reports which files are present."""
+"""Entry point.
+
+python main.py         -> point editor
+python main.py check   -> check configuration and reference files
+"""
 import sys
 from pathlib import Path
 
@@ -8,12 +12,7 @@ from utils.logger import get_logger
 ROOT = Path(__file__).resolve().parent
 
 
-def main() -> int:
-    try:
-        config = load_config(ROOT / "config.json")
-    except ConfigError as exc:
-        print(f"Configuration error: {exc}", file=sys.stderr)
-        return 2
+def check(config: dict) -> int:
     log = get_logger(ROOT / config["paths"]["output_dir"] / "logs")
     missing = 0
     for key in ("stencil", "weld_sample", "points"):
@@ -22,6 +21,26 @@ def main() -> int:
         missing += not found
         log.info("%-12s %s  %s", key, "OK     " if found else "MISSING", path)
     return 1 if missing else 0
+
+
+def edit_points(config: dict) -> int:
+    from PySide6.QtWidgets import QApplication
+
+    from gui.point_editor import PointEditor
+
+    app = QApplication(sys.argv[:1])
+    window = PointEditor(config, ROOT / "profiles")
+    window.show()
+    return app.exec()
+
+
+def main() -> int:
+    try:
+        config = load_config(ROOT / "config.json")
+    except ConfigError as exc:
+        print(f"Configuration error: {exc}", file=sys.stderr)
+        return 2
+    return check(config) if sys.argv[1:] == ["check"] else edit_points(config)
 
 
 if __name__ == "__main__":

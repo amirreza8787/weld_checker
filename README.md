@@ -9,7 +9,12 @@ Status: Stage 1 of 10. It does NOT inspect images yet.
     pip install -r requirements.txt
 
 ## Run
-    python main.py                # checks config and required files
-    pytest                        # runs the tests
+    python main.py          # point editor
+    python main.py check    # check configuration and reference files
+    python -m pytest        # tests
 
-Put Stencil.jpg and WeldSample.jpg in assets/, Input.jpg in input/, points.json in the root.
+## Point editor
+1. Healthy image: choose the clean, unmarked photo.
+2. Auto from marked image (optional): reads red = RCS and blue = WELD marks.
+   Or click to add points by hand; right-click deletes.
+3. Save profile: stored under profiles/<part name>/ (not committed to Git).
